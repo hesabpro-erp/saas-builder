@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+cd "$(dirname "$0")/.."
+mkdir -p docs/screenshots
+P=$(mktemp -d)
+shot(){ google-chrome --headless=new --disable-gpu --no-sandbox --hide-scrollbars --virtual-time-budget=7000 --user-data-dir="$P" --window-size=$2 --screenshot="docs/screenshots/$1.png" "$3" 2>/dev/null; }
+shot 01-landing 1440,1050 "http://localhost:3000/"
+shot 02-login 1440,950 "http://localhost:3000/login"
+shot 03-dashboard 1440,1000 "http://localhost:3000/login/demo/admin"
+shot 04-marketing 1440,1000 "http://localhost:3000/app/marketing"
+shot 05-tenants 1440,1000 "http://localhost:3000/app/tenants"
+shot 06-rbac 1440,1000 "http://localhost:3000/app/rbac"
+shot 07-billing 1440,1000 "http://localhost:3000/app/billing"
+shot 08-usage 1440,1000 "http://localhost:3000/app/usage"
+shot 09-flags 1440,1000 "http://localhost:3000/app/flags"
+shot 10-branding 1440,1000 "http://localhost:3000/app/branding"
+shot 11-apikeys 1440,1000 "http://localhost:3000/app/apikeys"
+shot 12-notifications 1440,1000 "http://localhost:3000/app/notifications"
+shot 13-logs 1440,1000 "http://localhost:3000/app/logs"
+shot 14-docs 1440,1000 "http://localhost:3000/app/docs"
+shot 15-admin 1440,1000 "http://localhost:3000/app/admin"
+shot 16-mobile-agent 420,900 "http://localhost:3000/login/demo/agent"
+shot 17-mobile-client 420,900 "http://localhost:3000/login/demo/client"
+shot r-768 768,1100 "http://localhost:3000/"
+shot r-1024 1024,1100 "http://localhost:3000/login/demo/admin"
+shot r-1920 1920,1100 "http://localhost:3000/login/demo/admin"
+shot r-390 390,844 "http://localhost:3000/"
+rm -rf "$P"
