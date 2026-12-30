@@ -3,7 +3,7 @@ import { FEAT_EN } from '../i18n.js';
 import { label as statusLabel, chipOf, choices } from '../status.js';
 
 const feat = (s) => (getLang() === 'en' ? FEAT_EN[s] || s : s);
-import { num, money, pct, arShortDate, arDay } from '../format.js';
+import { num, money, pct, arShortDate, arDay, arCount } from '../format.js';
 
 // T picks the language at render time: the Arabic source string stays the key for AR,
 // the English is written out in full so the English page reads as English, not word by word.
@@ -215,7 +215,7 @@ export function rbacPage({ user, rows , flash = '', error = ''}) {
   </div>
   <div class="grid-2">
     ${rows.map((r) => `<section class="card">
-      <div class="card-head"><h3>${esc(r.role)}</h3>${chip(T(`${num(r.members)} عضو`, `${num(r.members)} members`), 'navy')}</div>
+      <div class="card-head"><h3>${esc(r.role)}</h3>${chip(T(arCount(r.members, 'عضو', 'عضوان', 'أعضاء', 'عضو'), `${num(r.members)} members`), 'navy')}</div>
       <div class="card-body">
         <div class="stat-line"><span>${T('النطاق', 'Scope')}</span><b>${esc(r.scope)}</b></div>
         <div class="stat-line"><span>${T('ملاحظة', 'Note')}</span><b>${esc(r.note)}</b></div>
@@ -235,7 +235,7 @@ export function billingPage({ user, plans, inv, total = 0, page = 1, pages = 1, 
   </div>
   <div class="grid-3">
     ${plans.map((p, i) => `<section class="card">
-      <div class="card-head"><h3>${esc(p.name)}</h3>${chip(T(`${num(p.tenants)} عميل`, `${num(p.tenants)} customers`), i === 1 ? 'navy' : 'grey')}</div>
+      <div class="card-head"><h3>${esc(p.name)}</h3>${chip(T(arCount(p.tenants, 'عميل', 'عميلان', 'عملاء', 'عميل'), `${num(p.tenants)} customers`), i === 1 ? 'navy' : 'grey')}</div>
       <div class="card-body">
         <div class="stat-line"><span>${T('عملاء', 'Customers')}</span><b>${num(p.tenants)}</b></div>
         <div class="stat-line"><span>${T('إيراد', 'Revenue')}</span><b>${money(p.mrr)}</b></div>
@@ -485,7 +485,7 @@ export function adminPage({ user, settings, accounts, flash, error }) {
       </div>
     </section>
     <section class="card">
-      <div class="card-head"><h3>${T('مستخدمو النظام', 'Console users')}</h3><span class="muted">${T(`${num(accounts.length)} حساب`, `${num(accounts.length)} accounts`)}</span></div>
+      <div class="card-head"><h3>${T('مستخدمو النظام', 'Console users')}</h3><span class="muted">${T(arCount(accounts.length, 'حساب', 'حسابان', 'حسابات', 'حساب'), `${num(accounts.length)} accounts`)}</span></div>
       <div class="table-wrap"><table class="data">
         <thead><tr><th>${T('الاسم', 'Name')}</th><th>${T('البريد', 'Email')}</th><th>${T('الدور', 'Role')}</th></tr></thead>
         <tbody>${accounts.map((a) => `<tr>
