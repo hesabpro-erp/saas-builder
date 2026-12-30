@@ -506,3 +506,7 @@ table.data tfoot td { border-top: 2px solid var(--line); background: #fafaff; fo
   .table-wrap table.data th.money, .table-wrap table.data td.money { white-space: nowrap; }
   .table-wrap .cell-strong, .table-wrap table.data .cell-strong { min-width: 0; }
 }
+/* layout-fix: a table card takes the full row instead of being squeezed into a split column */
+@media (min-width: 901px) {
+  .split-2-1 > .card:has(.table-wrap table) { grid-column: 1 / -1; }
+}
